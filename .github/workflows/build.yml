@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,6 +23,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Declare Safari global
+        run: sed -i '1i declare const safari: { pushNotification?: object };' tsukiweb-common/src/utils/pageHide.ts
 
       - name: Build Tsukiweb
         run: npm run build
