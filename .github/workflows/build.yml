@@ -25,7 +25,8 @@ jobs:
         run: npm ci
 
       - name: Declare Safari global
-        run: sed -i '1i declare const safari: { pushNotification?: object };' tsukiweb-common/src/utils/pageHide.ts
+        run: |
+          sed -i '1i declare const safari: { pushNotification?: object };' tsukiweb-common/src/utils/pageHide.ts
 
       - name: Build Tsukiweb
         run: npm run build
